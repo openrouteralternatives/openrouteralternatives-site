@@ -8,6 +8,16 @@ import type { ChangelogEntry } from "@/types";
  */
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-02",
+    kind: "dataset",
+    title: "OpenCheap added",
+    summary:
+      "OpenCheap, a hosted OpenAI-compatible router, is added with only the fields that could be sourced: 893 chat models measured from its public price endpoint, documented modalities and OpenAI compatibility, and its terms' statements on data retention, region choice and data processing agreements. Jurisdiction and company fields stay open.",
+    changes: [
+      { gateway: "opencheap", field: "Entry", previous: "Not tracked", next: "Listed", source: "opencheap.si/api/prices, docs.opencheap.si, opencheap.si/terms, read Dec 2, 2026" },
+    ],
+  },
+  {
     date: "2026-10-05",
     kind: "site",
     title: "Table opens on model count",

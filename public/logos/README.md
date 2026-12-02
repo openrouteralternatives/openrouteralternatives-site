@@ -39,6 +39,7 @@ identification only. No logo was taken from a third-party logo directory.
 | `requesty.png` | Requesty | requesty.ai/apple-icon.png |
 | `respan.png` | Respan | respan.ai/icon-192.png (keywordsai.co redirects there) |
 | `routescope.svg` | RouteScope | routescope.ai/favicon.svg |
+| `opencheap.png` | OpenCheap | opencheap.si/apple-icon.png (180 px), retrieved December 2, 2026 |
 | `truefoundry.png` | TrueFoundry | truefoundry.com site icon (Webflow asset CDN) |
 
 Every record in the dataset now has a local mark; the monogram fallback in
