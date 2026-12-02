@@ -3030,6 +3030,69 @@ export const gateways: Gateway[] = [
     ],
     lastVerified: DATASET_DATE,
   }),
+  createGateway({
+    id: "opencheap",
+    slug: "opencheap",
+    name: "OpenCheap",
+    website: "https://opencheap.si",
+    logo: "/logos/opencheap.png",
+    summary:
+      "A hosted, OpenAI-compatible model router that sends each request to the cheapest live provider for the model asked for, with chat, image, video and voice models behind one key.",
+    differentiator:
+      "Per-model prices published at a public URL with no key, refreshed every five minutes, and the same model id is always served rather than a substitute.",
+    type: "managed",
+    tier: "primary",
+    jurisdictionBucket: "unresolved",
+    productStatus: field("active", "verified", { sources: ["site"] }),
+    models: metric(
+      measured(893, "2026-12-02", {
+        scope: "llm",
+        sourceIds: ["models-endpoint"],
+        note: `${COUNT_RULE} Chat models in the public price list. The same list also carries 33 entries of a separate "decisions" kind, not counted here; image, video and voice models are listed on the site but not in this endpoint.`,
+      }),
+    ),
+    modalities: field(["llm", "vision", "image", "video", "tts", "stt"], "vendor-stated", {
+      note: VENDOR_NOTE,
+      sources: ["site", "docs"],
+    }),
+    openaiCompatible: field("yes", "vendor-stated", {
+      note: "Documented as one OpenAI-compatible API for every model.",
+      sources: ["docs"],
+    }),
+    deployment: field(["hosted"], "vendor-stated", { sources: ["site"] }),
+    euResidency: field("not-stated", "verified", {
+      note: "The privacy policy says data may be processed outside the user's country, including in the United States, and the terms say no choice of region is offered.",
+      sources: ["legal"],
+      asOf: "2026-12-02",
+    }),
+    zeroDataRetention: field("no", "verified", {
+      note: "The terms state that zero data retention is not offered. The privacy policy states that prompts and answers are not stored by OpenCheap itself; upstream providers may process them.",
+      sources: ["legal"],
+      asOf: "2026-12-02",
+    }),
+    dpa: field("no", "verified", {
+      note: "The terms state that no data processing agreement is offered.",
+      sources: ["legal"],
+    }),
+    certifications: noCertifications(),
+    pricingTransparency: field("public", "verified", {
+      note: "Per-model prices are published at a public endpoint that needs no key.",
+      sources: ["models-endpoint", "site"],
+      asOf: "2026-12-02",
+    }),
+    openSource: field("no", "verified", { sources: ["site"] }),
+    limitations: [
+      "Not private inference: no zero data retention, no region choice and no data processing agreement, per the vendor's own terms.",
+      "Some requests are served by independent sellers' capacity, so the serving provider can change between requests.",
+    ],
+    sources: [
+      modelsEndpointSource("https://opencheap.si/api/prices", "2026-12-02"),
+      { id: "site", kind: "official-website", label: "Official website", url: "https://opencheap.si", retrieved: "2026-12-02" },
+      { id: "docs", kind: "documentation", label: "Documentation", url: "https://docs.opencheap.si", retrieved: "2026-12-02" },
+      { id: "legal", kind: "legal", label: "Terms and privacy policy", url: "https://opencheap.si/terms", retrieved: "2026-12-02" },
+    ],
+    lastVerified: "2026-12-02",
+  }),
 ];
 
 /** Fields that remain deliberately open across most of the dataset. */
