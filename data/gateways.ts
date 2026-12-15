@@ -3030,6 +3030,58 @@ export const gateways: Gateway[] = [
     ],
     lastVerified: DATASET_DATE,
   }),
+  createGateway({
+    id: "modelflare",
+    slug: "modelflare",
+    name: "Modelflare",
+    website: "https://modelflare.dev",
+    logo: "/logos/modelflare.svg",
+    summary:
+      "A hosted AI API gateway operated by Havenbyte LLC: one API key calls text models from OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Alibaba Cloud, Zhipu AI and others, plus image and video models, over OpenAI-, Anthropic- and Gemini-style endpoints.",
+    differentiator:
+      "Per-model prices published next to the official rate on a public pricing page and at a public JSON pricing endpoint, with text, image and video models on one key.",
+    type: "managed",
+    tier: "primary",
+    jurisdictionBucket: "unresolved",
+    legalEntity: field("Havenbyte LLC", "vendor-stated", {
+      note: "Named as the operator of Modelflare in the terms of service and the privacy policy. The state of incorporation is not stated there; the terms are governed by the laws of the State of Delaware.",
+      sources: ["legal"],
+    }),
+    productStatus: field("active", "verified", { sources: ["site"] }),
+    models: metric(
+      listed(86, "official", "2026-12-15", {
+        sourceIds: ["models-endpoint"],
+        note: "Distinct model identifiers in the public pricing JSON (https://modelflare.dev/api/pricing, no key needed), read Dec 15, 2026: 56 text or other models, 11 image models and 19 video models. Not independently measured through a /v1/models call, which requires an API key.",
+      }),
+    ),
+    modalities: field(["llm", "image", "video"], "vendor-stated", {
+      note: VENDOR_NOTE,
+      sources: ["site", "docs"],
+    }),
+    openaiCompatible: field("yes", "vendor-stated", {
+      note: "The homepage documents https://modelflare.dev/v1 as the OpenAI base URL, and https://modelflare.dev as the Anthropic and Gemini base URL.",
+      sources: ["site", "docs"],
+    }),
+    deployment: field(["hosted"], "vendor-stated", { sources: ["site"] }),
+    euResidency: field("not-stated", "verified", {
+      note: "The privacy policy says information may be processed in the United States and other countries where the operator or its service providers operate. No EU residency option is stated.",
+      sources: ["legal"],
+      asOf: "2026-12-15",
+    }),
+    pricingTransparency: field("public", "verified", {
+      note: "Per-model prices are published on the pricing page and at a public JSON endpoint that needs no key.",
+      sources: ["models-endpoint", "site"],
+      asOf: "2026-12-15",
+    }),
+    openSource: field("no", "verified", { sources: ["site"] }),
+    sources: [
+      modelsEndpointSource("https://modelflare.dev/api/pricing", "2026-12-15"),
+      { id: "site", kind: "official-website", label: "Official website", url: "https://modelflare.dev", retrieved: "2026-12-15" },
+      { id: "docs", kind: "documentation", label: "Documentation", url: "https://docs.modelflare.dev/", retrieved: "2026-12-15" },
+      { id: "legal", kind: "legal", label: "Terms of service and privacy policy", url: "https://modelflare.dev/terms", retrieved: "2026-12-15" },
+    ],
+    lastVerified: "2026-12-15",
+  }),
 ];
 
 /** Fields that remain deliberately open across most of the dataset. */

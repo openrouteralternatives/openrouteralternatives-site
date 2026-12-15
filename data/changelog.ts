@@ -8,6 +8,16 @@ import type { ChangelogEntry } from "@/types";
  */
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-15",
+    kind: "dataset",
+    title: "Modelflare added",
+    summary:
+      "Modelflare, a hosted AI API gateway operated by Havenbyte LLC, is added with only the fields that could be sourced: 86 model identifiers listed in its public pricing JSON (56 text, 11 image, 19 video), documented modalities and OpenAI, Anthropic and Gemini endpoint compatibility, the operator named in its terms, and the privacy policy's statement on processing locations. Jurisdiction and company fields stay open.",
+    changes: [
+      { gateway: "modelflare", field: "Entry", previous: "Not tracked", next: "Listed", source: "modelflare.dev/api/pricing, modelflare.dev, docs.modelflare.dev, modelflare.dev/terms, modelflare.dev/privacy-policy, read Dec 15, 2026" },
+    ],
+  },
+  {
     date: "2026-10-05",
     kind: "site",
     title: "Table opens on model count",
