@@ -12,7 +12,7 @@ hotlinks a third party's image and no row shifts while an image loads.
 Every file below is the icon the vendor serves from its own website (the
 `apple-touch-icon`, `<link rel="icon">` target, the PNG embedded in its
 `favicon.ico`, or a mark cut from its own logo SVG), retrieved on September 17,
-2026. Marks remain the property of their owners and are used here for
+2026 unless otherwise dated below. Marks remain the property of their owners and are used here for
 identification only. No logo was taken from a third-party logo directory.
 
 | File | Gateway | Retrieved from |
@@ -30,6 +30,7 @@ identification only. No logo was taken from a third-party logo directory.
 | `google-vertex-ai.png` | Google Vertex AI | cloud.google.com site icon (gstatic.com) |
 | `helicone.png` | Helicone | helicone.ai/favicon.ico (256 px PNG entry) |
 | `kong-ai-gateway.png` | Kong AI Gateway | konghq.com/favicon-180.png |
+| `kunavo.svg` | Kunavo | [Vendor press kit](https://kunavo.com/press/kunavo-logo-color.svg), unchanged, retrieved December 16, 2026 |
 | `litellm.png` | LiteLLM | litellm.ai site icon (Webflow asset CDN) |
 | `llmgateway.svg` | llmgateway.io | The icon paths of the inline `LLM Gateway` wordmark SVG on llmgateway.io, filled dark as the site itself renders it on light backgrounds. The apple-touch-icon is a white-on-transparent mark and was invisible in the white logo box. |
 | `martian.png` | Martian | withmartian.com site icon (Webflow asset CDN) |

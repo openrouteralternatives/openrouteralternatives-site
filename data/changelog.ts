@@ -8,6 +8,17 @@ import type { ChangelogEntry } from "@/types";
  */
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-16",
+    kind: "dataset",
+    title: "Kunavo added",
+    summary:
+      "Added Kunavo as a managed gateway. The model count covers text chat IDs in its public pricing catalogue. Company jurisdiction and processing locations remain unresolved.",
+    changes: [
+      { gateway: "kunavo", field: "Entry", previous: null, next: "Listed", source: "https://kunavo.com/docs/quickstart" },
+      { gateway: "kunavo", field: "Models", previous: null, next: "20+ (23 chat IDs in the pricing catalogue)", source: "https://kunavo.com/pricing.json" },
+    ],
+  },
+  {
     date: "2026-10-05",
     kind: "site",
     title: "Table opens on model count",

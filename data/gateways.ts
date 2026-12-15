@@ -2334,6 +2334,66 @@ export const gateways: Gateway[] = [
     lastVerified: DATASET_DATE,
   }),
 
+  createGateway({
+    id: "kunavo",
+    slug: "kunavo",
+    name: "Kunavo",
+    website: "https://kunavo.com",
+    logo: "/logos/kunavo.svg",
+    summary:
+      "A hosted API gateway for Claude, GPT and media models with a prepaid balance.",
+    differentiator:
+      "One API key supports OpenAI Chat Completions and Anthropic Messages for Claude.",
+    type: "managed",
+    tier: "additional",
+    jurisdictionBucket: "unresolved",
+    country: field<string>(null, "needs-verification", {
+      note: "The site lists a Hong Kong address and the draft terms name Hong Kong law. Neither establishes where the operator is incorporated.",
+      sources: ["legal"],
+    }),
+    models: metric(
+      listed(23, "catalogue", "2026-12-16", {
+        scope: "llm",
+        sourceIds: ["catalogue"],
+        note: "Distinct IDs in the pricing catalogue with category text and endpoint chat. Image, video and audio entries are excluded. Availability with an API key was not tested.",
+      }),
+    ),
+    modalities: field(["llm", "image", "video", "audio"], "vendor-stated", {
+      sources: ["catalogue"],
+    }),
+    openaiCompatible: field("yes", "vendor-stated", {
+      note: "The quickstart shows the OpenAI SDK configured with a Kunavo API key and base URL.",
+      sources: ["quickstart", "chat"],
+    }),
+    observability: field("limited", "vendor-stated", {
+      note: "The usage API reports tokens and costs for the calling key by hour or day, optionally split by model.",
+      sources: ["usage"],
+    }),
+    deployment: field(["hosted"], "vendor-stated", { sources: ["quickstart"] }),
+    pricingModel: field("Prepaid, metered usage", "vendor-stated", {
+      note: "The billed amount is the higher of the catalogue cost and the upstream cost with markup.",
+      sources: ["billing"],
+    }),
+    pricingTransparency: field("public", "vendor-stated", {
+      sources: ["catalogue", "billing"],
+    }),
+    limitations: [
+      "The public pricing catalogue does not verify availability for a particular key. The live model list requires authentication.",
+      "Gateway and inference locations have not been established.",
+    ],
+    sources: [
+      { id: "quickstart", kind: "documentation", label: "Quickstart", url: "https://kunavo.com/docs/quickstart", retrieved: "2026-12-16" },
+      { id: "chat", kind: "documentation", label: "Chat Completions", url: "https://kunavo.com/docs/chat", retrieved: "2026-12-16" },
+      { id: "messages", kind: "documentation", label: "Messages API", url: "https://kunavo.com/docs/messages", retrieved: "2026-12-16" },
+      { id: "usage", kind: "documentation", label: "Usage API", url: "https://kunavo.com/docs/usage", retrieved: "2026-12-16" },
+      { id: "api", kind: "documentation", label: "OpenAPI specification", url: "https://kunavo.com/openapi.json", retrieved: "2026-12-16" },
+      { id: "catalogue", kind: "pricing", label: "Pricing catalogue", url: "https://kunavo.com/pricing.json", retrieved: "2026-12-16" },
+      { id: "billing", kind: "documentation", label: "Billing rules", url: "https://kunavo.com/docs/billing", retrieved: "2026-12-16" },
+      { id: "legal", kind: "legal", label: "Draft terms", url: "https://kunavo.com/legal/terms", retrieved: "2026-12-16" },
+    ],
+    lastVerified: "2026-12-16",
+  }),
+
   // ---------------------------------------------------------------------
   // Self-hosted / open-source gateways
   // ---------------------------------------------------------------------
